@@ -1,7 +1,7 @@
 
 import React from 'react';
-import { Lesson } from '../types';
-import * as Visuals from './Visuals';
+import { Lesson } from '../types.ts';
+import * as Visuals from './Visuals.tsx';
 
 interface LessonViewerProps {
   lesson: Lesson;

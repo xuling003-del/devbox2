@@ -1,13 +1,13 @@
 
 import React, { useState, useEffect } from 'react';
-import { COURSE_MODULES } from './constants';
-import { UserProgress, Lesson } from './types';
-import CourseCard from './components/CourseCard';
-import LessonViewer from './components/LessonViewer';
+import { COURSE_MODULES } from './constants.tsx';
+import { UserProgress, Lesson } from './types.ts';
+import CourseCard from './components/CourseCard.tsx';
+import LessonViewer from './components/LessonViewer.tsx';
 
 const App: React.FC = () => {
   const [progress, setProgress] = useState<UserProgress>(() => {
-    const saved = localStorage.getItem('user_investment_progress_v2');
+    const saved = localStorage.getItem('user_investment_progress_v3');
     return saved ? JSON.parse(saved) : { completedLessons: [], currentLessonId: 'b1' };
   });
 
@@ -21,7 +21,7 @@ const App: React.FC = () => {
   });
 
   useEffect(() => {
-    localStorage.setItem('user_investment_progress_v2', JSON.stringify(progress));
+    localStorage.setItem('user_investment_progress_v3', JSON.stringify(progress));
   }, [progress]);
 
   const handleLessonSelect = (lesson: Lesson) => {
@@ -40,7 +40,6 @@ const App: React.FC = () => {
       }));
     }
     
-    // 自动寻找下一课
     const allLessons = COURSE_MODULES.flatMap(m => m.lessons);
     const currentIndex = allLessons.findIndex(l => l.id === id);
     if (currentIndex < allLessons.length - 1) {
@@ -55,7 +54,6 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20 md:pb-8 flex flex-col">
-      {/* 顶部导航 */}
       <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-xl">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-3">
@@ -90,7 +88,6 @@ const App: React.FC = () => {
 
       <main className="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* 左侧导航栏 */}
           <aside className="lg:col-span-4 space-y-8 order-2 lg:order-1 h-fit lg:sticky lg:top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2 custom-scrollbar">
             {COURSE_MODULES.map((module, idx) => (
               <div key={module.stage} className="space-y-3">
@@ -120,8 +117,6 @@ const App: React.FC = () => {
                 </div>
               </div>
             ))}
-
-            {/* 成就勋章卡片 */}
             <div className="bg-white p-8 rounded-3xl border border-dashed border-slate-200 flex flex-col items-center text-center group transition-all hover:bg-indigo-50/30">
               <div className="w-16 h-16 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
                 <i className="fa-solid fa-medal"></i>
@@ -133,7 +128,6 @@ const App: React.FC = () => {
             </div>
           </aside>
 
-          {/* 右侧课程正文 */}
           <section className="lg:col-span-8 order-1 lg:order-2">
             {activeLesson ? (
               <LessonViewer 
@@ -152,7 +146,6 @@ const App: React.FC = () => {
         </div>
       </main>
 
-      {/* 移动端进度条 */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-6 py-3 flex items-center justify-between sm:hidden z-40 shadow-2xl">
         <div className="flex-1 mr-4">
           <div className="flex justify-between text-[10px] mb-1 font-bold text-slate-500">
@@ -173,13 +166,6 @@ const App: React.FC = () => {
           <i className="fa-solid fa-list-ul"></i>
         </button>
       </div>
-
-      <style>{`
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
-        .custom-scrollbar:hover::-webkit-scrollbar-thumb { background: #cbd5e1; }
-      `}</style>
     </div>
   );
 };
